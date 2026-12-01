@@ -21,7 +21,9 @@
                     </div>
                 </div>
                 <button mat-raised-button color="primary" style="display: block; margin: 0 auto;"
-                    (click)='imprimirPdf()' [disabled]="!imagen"> Imprimir</button>
+                    (click)='generarCarnet()' [disabled]="!imagen"> Imprimir Horizontal</button>
+                <button mat-raised-button color="primary" style="display: block; margin: 0 auto;"
+                    (click)='imprimirPdf()' [disabled]="!imagen"> Imprimir Vertical</button>
                 <p *ngIf="errorMessage" class="error-text">{{ errorMessage }}</p>
             </mat-card-content>
         </mat-card>
@@ -32,11 +34,20 @@
             <mat-icon>assignment</mat-icon>
 
         </a>
-        <a class="nav-item" routerLink="/pages/qrcode" routerLinkActive="active" matTooltip="Mi QR"
-            matTooltipPosition="above">
-            <mat-icon>qr_code_2</mat-icon>
-
-        </a>
+        <div *ngIf="show; else elseBlock">
+            <a class="nav-item" routerLink="/pages/qrcodeblue" routerLinkActive="active" matTooltip="Scanear QR"
+                matTooltipPosition="above">
+                <mat-icon>scanner</mat-icon>
+            </a>
+        </div>
+        <ng-template #elseBlock>
+            <a class="nav-item" routerLink="/pages/qrcode" routerLinkActive="active" matTooltip="Mi QR"
+                matTooltipPosition="above">
+                <mat-icon>qr_code_2</mat-icon>
+        
+            </a>
+        
+        </ng-template>
         <a class="nav-item" routerLink="/pages/ingreso" routerLinkActive="active" matTooltip="Leer QR"
             matTooltipPosition="above">
             <mat-icon>qr_code_1</mat-icon>
