@@ -1,94 +1,97 @@
- <div class="mobile-container" *ngIf="tercero && datosIdentificacion">
-  <!-- Encabezado Superior -->
-  <header class="app-header">
-    
-    <div class="header-title">
-      <span class="university-text">UNIVERSIDAD DISTRITAL</span>
-      <span class="sub-text">FRANCISCO JOSÉ DE CALDAS</span>
-    </div>
-    
-  </header>
+<div class="mobile-container" *ngIf="tercero && datosIdentificacion">
+    <!-- Encabezado Superior -->
+    <header class="app-header">
 
-  <!-- Contenido Central -->
-  <main class="main-content">   
+        <div class="header-title">
+            <span class="university-text">UNIVERSIDAD DISTRITAL</span>
+            <span class="sub-text">FRANCISCO JOSÉ DE CALDAS</span>
+        </div>
+
+    </header>
+
+    <!-- Contenido Central -->
+    <main class="main-content">
 
 
 
-<mat-card class="card-oas" *ngIf="tercero && datosIdentificacion">
-    <mat-card-header>
-        <!-- <mat-card-title>Terceros</mat-card-title>
+        <mat-card class="card-oas" *ngIf="tercero && datosIdentificacion">
+            <mat-card-header>
+                <!-- <mat-card-title>Terceros</mat-card-title>
         <mat-card-subtitle>Ambiente de pruebas</mat-card-subtitle>
         -->
-        <mat-card-title>Información básica</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-        <mat-grid-list [appOasGridCols]="{xs: 1, sm: 1, md: 1, lg: 1, xl: 1}" rowHeight="40px" gutterSize="10px">
-            <mat-grid-tile>
-                <mat-form-field appearance="fill" [style.width.%]="100">
-                    <mat-label>Primer nombre</mat-label>
-                    <input matInput type="text" value="{{tercero.PrimerNombre}}" disabled>
-                </mat-form-field>
-            </mat-grid-tile>
-            <mat-grid-tile>
-                <mat-form-field appearance="fill" [style.width.%]="100">
-                    <mat-label>Segundo nombre</mat-label>
-                    <input matInput type="text" value="{{tercero.SegundoNombre}}" disabled>
-                </mat-form-field>
-            </mat-grid-tile>
-            <mat-grid-tile>
-                <mat-form-field appearance="fill" [style.width.%]="100">
-                    <mat-label>Primer apellido</mat-label>
-                    <input matInput type="text" value="{{tercero.PrimerApellido}}" disabled>
-                </mat-form-field>
-            </mat-grid-tile>
-            <mat-grid-tile>
-                <mat-form-field appearance="fill" [style.width.%]="100">
-                    <mat-label>Segundo apellido</mat-label>
-                    <input matInput type="text" value="{{tercero.SegundoApellido}}" disabled>
-                </mat-form-field>
-            </mat-grid-tile>
+                <mat-card-title>Información básica</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <mat-grid-list [appOasGridCols]="{xs: 1, sm: 1, md: 1, lg: 1, xl: 1}" rowHeight="40px"
+                    gutterSize="10px">
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" [style.width.%]="100">
+                            <mat-label>Primer nombre</mat-label>
+                            <input matInput type="text" value="{{tercero.PrimerNombre}}" disabled>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" [style.width.%]="100">
+                            <mat-label>Segundo nombre</mat-label>
+                            <input matInput type="text" value="{{tercero.SegundoNombre}}" disabled>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" [style.width.%]="100">
+                            <mat-label>Primer apellido</mat-label>
+                            <input matInput type="text" value="{{tercero.PrimerApellido}}" disabled>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" [style.width.%]="100">
+                            <mat-label>Segundo apellido</mat-label>
+                            <input matInput type="text" value="{{tercero.SegundoApellido}}" disabled>
+                        </mat-form-field>
+                    </mat-grid-tile>
 
-        </mat-grid-list>
-        <br>
-        <mat-grid-list [appOasGridCols]="{xs: 1, sm: 1, md: 1, lg: 1, xl: 1}" rowHeight="40px" gutterSize="10px">
+                </mat-grid-list>
+                <br>
+                <mat-grid-list [appOasGridCols]="{xs: 1, sm: 1, md: 1, lg: 1, xl: 1}" rowHeight="40px"
+                    gutterSize="10px">
 
-            <mat-grid-tile>
-                <mat-form-field appearance="fill" [style.width.%]="100">
-                    <mat-label>Tipo de documento</mat-label>
-                    <input matInput type="text" value="{{datosIdentificacion.TipoDocumentoId.Nombre}}" disabled>
-                </mat-form-field>
-            </mat-grid-tile>
-            <mat-grid-tile>
-                <mat-form-field appearance="fill" [style.width.%]="100">
-                    <mat-label>Número de documento</mat-label>
-                    <input matInput type="number" value="{{datosIdentificacion.Numero}}" disabled>
-                </mat-form-field>
-            </mat-grid-tile>
-            
-           
-        </mat-grid-list>
-
-        <br>
-        <mat-grid-list [appOasGridCols]="{xs: 1, sm: 1, md: 1, lg: 1, xl: 1}" rowHeight="40px" gutterSize="10px">
-            <mat-grid-tile>
-                <mat-form-field appearance="fill" [style.width.%]="100">
-                    <mat-label>Fecha de nacimiento</mat-label>
-                    <input matInput type="text" [value]="tercero.FechaNacimiento | date: 'dd/MM/yyyy'" disabled>
-                </mat-form-field>
-            </mat-grid-tile>
-            <mat-grid-tile>
-                <mat-form-field appearance="fill" [style.width.%]="100">
-                    <mat-label>Edad</mat-label>
-                    <input matInput type="number" value="{{edad}}" disabled>
-                </mat-form-field>
-            </mat-grid-tile>
-        </mat-grid-list>
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" [style.width.%]="100">
+                            <mat-label>Tipo de documento</mat-label>
+                            <input matInput type="text" value="{{datosIdentificacion.TipoDocumentoId.Nombre}}" disabled>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" [style.width.%]="100">
+                            <mat-label>Número de documento</mat-label>
+                            <input matInput type="number" value="{{datosIdentificacion.Numero}}" disabled>
+                        </mat-form-field>
+                    </mat-grid-tile>
 
 
-    </mat-card-content>
-</mat-card>
-</main>
- <!--
+                </mat-grid-list>
+
+                <br>
+                <mat-grid-list [appOasGridCols]="{xs: 1, sm: 1, md: 1, lg: 1, xl: 1}" rowHeight="40px"
+                    gutterSize="10px">
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" [style.width.%]="100">
+                            <mat-label>Fecha de nacimiento</mat-label>
+                            <input matInput type="text" [value]="tercero.FechaNacimiento | date: 'dd/MM/yyyy'" disabled>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                    <mat-grid-tile>
+                        <mat-form-field appearance="fill" [style.width.%]="100">
+                            <mat-label>Edad</mat-label>
+                            <input matInput type="number" value="{{edad}}" disabled>
+                        </mat-form-field>
+                    </mat-grid-tile>
+                </mat-grid-list>
+
+
+            </mat-card-content>
+        </mat-card>
+    </main>
+    <!--
 <mat-card class="card-oas" *ngIf="tercero && datosIdentificacion">
 
     <mat-card-header>
@@ -276,40 +279,41 @@
 
 </mat-card>-->
 
- <!-- Barra de Navegación Inferior -->
-  <nav class="bottom-nav">
-    <a class="nav-item" 
-       routerLink="/pages/dashboard" 
-       routerLinkActive="active"
-       matTooltip="Carnet" 
-       matTooltipPosition="above">
-        <mat-icon>assignment</mat-icon>
-        
-       </a>
-      <a class="nav-item" 
-       routerLink="/pages/qrcode" 
-       routerLinkActive="active" matTooltip="Mi QR" matTooltipPosition="above">
-        <mat-icon>qr_code_2</mat-icon>
-        
-       </a>
-      <a class="nav-item" 
-       routerLink="/pages/ingreso" 
-       routerLinkActive="active" matTooltip="Leer QR" matTooltipPosition="above">
-        <mat-icon>qr_code_1</mat-icon>
-        
-       </a>
-      
-      
-      <a class="nav-item" 
-       routerLink="/pages/informacion_basica" 
-       routerLinkActive="active" matTooltip="Perfil" matTooltipPosition="above">
-        <mat-icon>person_outline</mat-icon>
-        
-       </a>
-  </nav>
+    <!-- Barra de Navegación Inferior -->
+    <nav class="bottom-nav">
+        <a class="nav-item" routerLink="/pages/dashboard" routerLinkActive="active" matTooltip="Carnet"
+            matTooltipPosition="above">
+            <mat-icon>assignment</mat-icon>
 
+        </a>
+        <div *ngIf="show; else elseBlock">
+            <a class="nav-item" routerLink="/pages/qrscanblue" routerLinkActive="active" matTooltip="Scanear QR"
+                matTooltipPosition="above">
+                <mat-icon>scanner</mat-icon>
+            </a>
+        </div>
+        <ng-template #elseBlock>
+            <a class="nav-item" routerLink="/pages/qrcode" routerLinkActive="active" matTooltip="Mi QR"
+                matTooltipPosition="above">
+                <mat-icon>qr_code_2</mat-icon>
 
+            </a>
 
+        </ng-template>
+        <a class="nav-item" routerLink="/pages/ingreso" routerLinkActive="active" matTooltip="Leer QR"
+            matTooltipPosition="above">
+            <mat-icon>qr_code_1</mat-icon>
 
+        </a>
+        <a class="nav-item" routerLink="/pages/vehiculo" routerLinkActive="active" matTooltip="Vehiculo"
+            matTooltipPosition="above">
+            <mat-icon>directions_car</mat-icon>
 
+        </a>
 
+        <a class="nav-item" routerLink="/pages/informacion_basica" routerLinkActive="active" matTooltip="Perfil"
+            matTooltipPosition="above">
+            <mat-icon>person_outline</mat-icon>
+
+        </a>
+    </nav>
